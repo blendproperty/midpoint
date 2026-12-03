@@ -1,11 +1,12 @@
 ## 2026-12-03 — Midpoint self-storage sizes and prices
 
-- **Implementation:** The STOR24 self-storage listing surfaces a direct link to the live Midpoint unit finder and a dated 9 m² (3 m × 3 m) example. The warehouses availability section links to the published listing for small-unit shoppers. Both changes follow the Search Console baseline below.
-- **Testing:** Hosted pull-request checks and live navigation checks are pending.
-- **Commit and push:** Prepared on the isolated `codex/midpoint-storage-links-20261203` branch based on main at `45469b8`.
-- **Merge:** Pending.
-- **Deployment and configuration:** Production deployment pending through the existing GitHub Actions workflow. No configuration or data migration changes are required.
-- **Live production verification:** Pending for both pages and the STOR24 unit finder. Live availability, booking charges, Google recrawl, clicks and qualified enquiries remain open. Earlier outstanding gates remain in the entries below.
+- **Implementation:** The STOR24 self-storage listing surfaces a direct link to the live Midpoint unit finder and a 9 m² example. The STOR24 size guide listed 3 m × 3 m from R1,650 per month on 3 December 2026. The warehouses availability section links to the published self-storage listing for small-unit shoppers.
+- **Testing:** Local TypeScript and 331 tests passed, with 17 integration cases skipped locally. [GitHub Test run 47042100473](https://github.com/blendproperty/midpoint/actions/runs/47042100473) passed the disposable database migrations, integration suite, production build and production runtime checks. The deployment test gate also passed.
+- **Commit and push:** Pushed branch `codex/midpoint-storage-links-20261203` at `b59e9f76e5f2a5fe29acd671e0ac66b2e6d90672` from verified `main` at `45469b8`. Preserved the original checkout and unrelated edits.
+- **Merge:** [PR #31](https://github.com/blendproperty/midpoint/pull/31) squash-merged to `main` as `94628838d8382d72feaadc0eef91c7d353b365e3`.
+- **Deployment and configuration:** [Deploy to VPS run 47042515391, attempt 2](https://github.com/blendproperty/midpoint/actions/runs/47042515391/attempts/2) passed the test gate and deployed. The first attempt was cancelled after dependency installation stalled. The release had no configuration or data migration changes.
+- **Live production verification:** Both public pages returned HTTP 200 and exposed build `94628838d838`. Verified that the warehouse availability signpost links to the canonical listing, the listing shows the dated example and live CTA before the viewing action, and the STOR24 finder returns HTTP 200. The legacy listing URL resolves to the updated canonical listing. The offices page and micro-warehousing listing passed scope checks.
+- **Outstanding gates:** Booking completion and charges, Google recrawl, clicks and qualified enquiries remain unverified. Earlier leasing acceptance, competitor quote, source, property, UAT, provider, data, training and approval gates remain open.
 
 ## 2026-12-03 — Search Console comparison queries and storage guide
 
