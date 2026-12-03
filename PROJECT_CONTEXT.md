@@ -1,3 +1,12 @@
+## 2026-12-03 — Midpoint self-storage sizes and prices
+
+- **Implementation:** The STOR24 self-storage listing surfaces a direct link to the live Midpoint unit finder and a dated 9 m² (3 m × 3 m) example. The warehouses availability section links to the published listing for small-unit shoppers. Both changes follow the Search Console baseline below.
+- **Testing:** Hosted pull-request checks and live navigation checks are pending.
+- **Commit and push:** Prepared on the isolated `codex/midpoint-storage-links-20261203` branch based on main at `45469b8`.
+- **Merge:** Pending.
+- **Deployment and configuration:** Production deployment pending through the existing GitHub Actions workflow. No configuration or data migration changes are required.
+- **Live production verification:** Pending for both pages and the STOR24 unit finder. Live availability, booking charges, Google recrawl, clicks and qualified enquiries remain open. Earlier outstanding gates remain in the entries below.
+
 ## 2026-12-03 — Search Console comparison queries and storage guide
 
 - **Implementation:** Ran the comparison-intent regex in Google Search Console for the www.mid-point.co.za Web property, 31 August–30 November 2026. The report showed 11 query rows, 116 impressions, zero clicks and average position 12.2. The three largest rows (45, 34 and 19 impressions) sought self-storage provider or size pricing. The existing storage-versus-warehouse guide appeared for all three and for “warehouse vs storage” (3 impressions, average position 4.0). Added a scoped migration for that guide with a side-by-side comparison of STOR24 self-storage, STOR24 micro-warehousing and a warehouse lease, plus a like-for-like 9 m² quote checklist. The article links to current service listings and warehouse asking rates.

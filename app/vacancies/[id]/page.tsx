@@ -11,7 +11,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getVacancyBySlugOrId, vacancyLabel } from "@/lib/vacancies";
 import VacancyViewTracker from "@/components/VacancyViewTracker";
-import { vacancyBrochureHref, vacancyDetailHref } from "@/lib/vacancy-shared";
+import { MIDPOINT_SELF_STORAGE_SLUG, vacancyBrochureHref, vacancyDetailHref } from "@/lib/vacancy-shared";
 import { vacancySummary } from "@/lib/vacancies";
 import { isPriorityVacancy, vacancyContent, vacancyAreaNeedsConfirmation } from "@/lib/vacancy-content";
 import { vacancyJsonLd } from "@/lib/vacancy-schema";
@@ -53,6 +53,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
 export default async function VacancyDetailPage(props: PageProps) {
   const listing = await resolveVacancy(props);
+  const isMidpointSelfStorage = listing.slug === MIDPOINT_SELF_STORAGE_SLUG;
   const label = vacancyLabel(listing);
   const content = vacancyContent(listing);
   const settings = await getSiteSettings();
@@ -88,16 +89,29 @@ export default async function VacancyDetailPage(props: PageProps) {
           <p className="mt-3 text-xs text-midpoint-grey-400">Published property images may illustrate proposed works. Confirm the current condition and specifications during your viewing.</p>
         </div>
         <div className="lg:py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-midpoint-dark/70">{listing.sector}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-midpoint-dark/70">{isMidpointSelfStorage ? "Self-storage" : listing.sector}</p>
           <h1 className="mt-3 text-4xl font-bold text-midpoint-dark md:text-5xl">{listing.unitName || listing.building}</h1>
-          <p className="mt-3 text-midpoint-grey-400">{listing.sector} to rent · Midpoint Business Park · Halfway House, Midrand</p>
-          <div className="mt-8 grid grid-cols-3 gap-4 border-y border-midpoint-grey-100 py-5">
-            <div><p className="text-xs text-midpoint-grey-400">Published area</p><p className="mt-1 font-bold text-midpoint-dark">{areaNeedsConfirmation ? "Confirmation required" : vacancySize(listing.sizeSqm)}</p></div>
-            <div><p className="text-xs text-midpoint-grey-400">Rate</p><p className="mt-1 font-bold text-midpoint-dark">{vacancyRate(listing.ratePerSqm)}{listing.ratePerSqm > 0 && " /m² /month"}</p></div>
-            <div><p className="text-xs text-midpoint-grey-400">Availability</p><p className="mt-1 font-bold text-midpoint-dark">{vacancyAvailability(listing.availability)}</p></div>
-          </div>
-          <p className="mt-3 text-xs text-midpoint-grey-400">Confirm VAT, parking and other charges with our leasing team.</p>
-          {monthlyBase !== null && <p className="mt-3 text-sm text-midpoint-dark">Indicative base rental: <strong>{monthlyBase.toLocaleString("en-ZA", { style: "currency", currency: "ZAR", maximumFractionDigits: 2 })} per month</strong>. Calculated from the published area × asking rate; VAT treatment, parking and additional charges require confirmation. This estimate is not a quotation.</p>}
+          <p className="mt-3 text-midpoint-grey-400">{isMidpointSelfStorage ? "Self-storage" : listing.sector} to rent · Midpoint Business Park · Halfway House, Midrand</p>
+          {isMidpointSelfStorage ? (
+            <div className="mt-6 rounded-card bg-[#f5f7f6] p-5">
+              <p className="text-sm leading-6 text-midpoint-dark">
+                <strong>9 m² example</strong> · A 3 m × 3 m unit was listed from R1,650 per month on 3 December 2026. Check STOR24 for current prices and availability.
+              </p>
+              <a href="https://stor24.co.za/storage/midpoint" className="mt-4 inline-flex rounded-full bg-midpoint-cyan px-6 py-3 text-sm font-semibold text-midpoint-dark hover:underline">
+                See live sizes and prices
+              </a>
+            </div>
+          ) : (
+            <>
+              <div className="mt-8 grid grid-cols-3 gap-4 border-y border-midpoint-grey-100 py-5">
+                <div><p className="text-xs text-midpoint-grey-400">Published area</p><p className="mt-1 font-bold text-midpoint-dark">{areaNeedsConfirmation ? "Confirmation required" : vacancySize(listing.sizeSqm)}</p></div>
+                <div><p className="text-xs text-midpoint-grey-400">Rate</p><p className="mt-1 font-bold text-midpoint-dark">{vacancyRate(listing.ratePerSqm)}{listing.ratePerSqm > 0 && " /m² /month"}</p></div>
+                <div><p className="text-xs text-midpoint-grey-400">Availability</p><p className="mt-1 font-bold text-midpoint-dark">{vacancyAvailability(listing.availability)}</p></div>
+              </div>
+              <p className="mt-3 text-xs text-midpoint-grey-400">Confirm VAT, parking and other charges with our leasing team.</p>
+              {monthlyBase !== null && <p className="mt-3 text-sm text-midpoint-dark">Indicative base rental: <strong>{monthlyBase.toLocaleString("en-ZA", { style: "currency", currency: "ZAR", maximumFractionDigits: 2 })} per month</strong>. Calculated from the published area × asking rate; VAT treatment, parking and additional charges require confirmation. This estimate is not a quotation.</p>}
+            </>
+          )}
           <a href={vacancyBrochureHref(listing)} download aria-label={`Download brochure for ${label}`} data-analytics-event="brochure_download" data-analytics-location="vacancy_detail" data-vacancy-id={listing.id} data-vacancy-name={label} className="mt-6 inline-flex rounded-full border border-midpoint-dark/20 px-6 py-3 text-sm font-semibold text-midpoint-dark transition hover:bg-midpoint-dark/5">Download brochure</a>
           <p className="mt-7 leading-7 text-midpoint-grey-400">{vacancySummary(content.narrative)}</p>
           {listing.features.length > 0 && <ul className="mt-6 grid gap-3 text-sm text-midpoint-dark sm:grid-cols-2">{listing.features.map((feature) => <li key={feature}><VacancyFeature feature={feature} /></li>)}</ul>}
