@@ -2,6 +2,8 @@
 // out of this module because VacancyCard and VacancySchedule run in the client.
 export type VacancySector = "Warehouse" | "Office" | "Serviced office";
 
+export const MIDPOINT_SELF_STORAGE_SLUG = "stor24-self-storage-at-midpoint-midrand";
+
 export type VacancyListing = {
   id: string;
   slug?: string;
