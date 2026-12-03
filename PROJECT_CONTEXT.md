@@ -1,3 +1,13 @@
+## 2026-12-03 — Search Console comparison queries and storage guide
+
+- **Implementation:** Ran the comparison-intent regex in Google Search Console for the www.mid-point.co.za Web property, 31 August–30 November 2026. The report showed 11 query rows, 116 impressions, zero clicks and average position 12.2. The three largest rows (45, 34 and 19 impressions) sought self-storage provider or size pricing. The existing storage-versus-warehouse guide appeared for all three and for “warehouse vs storage” (3 impressions, average position 4.0). Added a scoped migration for that guide with a side-by-side comparison of STOR24 self-storage, STOR24 micro-warehousing and a warehouse lease, plus a like-for-like 9 m² quote checklist. The article links to current service listings and warehouse asking rates.
+- **Testing:** A disposable PostgreSQL fixture verified one target update, zero updates on reapplication, and preservation of draft, unrelated and ambiguous rows. Before release, both linked STOR24 listings returned HTTP 200, the warehouse comparison anchor was present and the existing article contained the insertion heading.
+- **Commit and push:** Change prepared on `codex/midpoint-comparison-20261203` from verified `blendproperty/midpoint` main at `8f0118a466e283671d1446900c03c4460f5f27f9`. The original checkout and its unrelated edits were preserved.
+- **Merge:** Pending.
+- **Deployment and configuration:** Pending website release. Search Console filtering was done in the report.
+- **Live production verification:** The Search Console baseline and linked destinations were verified. Verification of the new article section is pending release.
+- **Outstanding gates:** Confirmed 9 m² inventory, comparable written operator rates and terms, leasing acceptance, Google recrawl, clicks and qualified enquiries remain open. Existing source, property, UAT, provider, data, training and approval gates remain open.
+
 ## 2026-11-19 — Leasing free-text and phone validation
 
 - **Implementation:** Shared form and API rules reject stand-alone BS variants, filler, and obvious keyboard-mash patterns across company, first name, last name, approximate space and message. Phone validation accepts South African local and international syntax while rejecting malformed and obvious dummy numbers. The form displays validation errors before submission. The API rejects invalid inputs before lead persistence, downstream delivery or a saved-enquiry conversion.
